@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Controle de Produção</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+}
+
+/* HEADER */
+
+header{
+    background:hsl(28, 78%, 75%);
+    color:white;
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo-area h1{
+    font-size:32px;
+}
+
+.logo-area p{
+    font-size:14px;
+    opacity:.9;
+}
+
+.info-top{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.box-info{
+    background:white;
+    color:#333;
+    padding:12px 18px;
+    border-radius:10px;
+    min-width:150px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* TITULO */
+
+.top-text{
+    text-align:center;
+    padding:35px 20px 10px;
+}
+
+.top-text h2{
+    font-size:34px;
+    color:#ff7a00;
+}
+
+.top-text p{
+    margin-top:10px;
+    color:#666;
+}
+
+/* MENU */
+
+.menu{
+    width:90%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    cursor:pointer;
+    border-bottom:5px solid #ff7a00;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.icon{
+    width:80px;
+    height:80px;
+    background:#ff7a00;
+    border-radius:50%;
+    margin:0 auto 20px;
+}
+
+.card h3{
+    text-align:center;
+    margin-bottom:15px;
+    color:#222;
+}
+
+.card p{
+    text-align:center;
+    font-size:14px;
+    color:#666;
+    line-height:1.5;
+}
+
+/* AREA DINAMICA */
+
+#conteudo{
+    width:90%;
+    min-height:250px;
+    background:white;
+    margin:20px auto;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+}
+
+#conteudo h2{
+    color:#ff7a00;
+    margin-bottom:15px;
+}
+
+/* BOTAO FINAL */
+
+.area-finalizar{
+    width:90%;
+    margin:30px auto;
+    text-align:right;
+}
+
+button{
+    background:#ff7a00;
+    color:white;
+    border:none;
+    padding:16px 28px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e86800;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:40px;
+    background:white;
+    padding:20px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:20px;
+}
+
+.top-text h2{
+    font-size:26px;
+}
+
+
+}
+
+img {
+width: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo-area">
+    <img src="logo.png" alt="">
+</div>
+
+<div class="info-top">
+    <div class="box-info">OP: 000123</div>
+    <div class="box-info">Produto: Bebida X</div>
+    <div class="box-info">Lote: LT2501</div>
+    <div class="box-info">Operador: João</div>
+</div>
+
+</header>
+
+<section class="top-text">
+    <h2>Controle de Produção</h2>
+    <p>Selecione abaixo a etapa desejada para iniciar os registros.</p>
+</section>
+
+<section class="menu">
+
+<div class="card" onclick="abrirSecao('sala')">
+    <div class="icon"></div>
+    <h3>Conferência da Sala</h3>
+    <p>Verifique limpeza, temperatura, umidade e organização.</p>
+</div>
+
+<div class="card" onclick="abrirSecao('balanca')">
+    <div class="icon"></div>
+    <h3>Conferência da Balança</h3>
+    <p>Validação do equipamento e funcionamento correto.</p>
+</div>
+
+<div class="card" onclick="abrirSecao('produto')">
+    <div class="icon"></div>
+    <h3>Produto</h3>
+    <p>Registre informações do lote e matérias-primas.</p>
+</div>
+
+<div class="card" onclick="abrirSecao('amostragem')">
+    <div class="icon"></div>
+    <h3>Amostragem</h3>
+    <p>Registro das coletas e resultados das análises.</p>
+</div>
+
+</section>
+
+<section id="conteudo">
+    <h2>Bem-vindo</h2>
+    <p>Selecione uma etapa acima para começar.</p>
+</section>
+
+<div class="area-finalizar">
+    <button onclick="finalizarLote()">Finalizar Lote</button>
+</div>
+
+<footer>
+Versão 1.0 | Sistema interno de produção
+</footer>
+
+<script>
+
+function abrirSecao(secao){
+
+let conteudo = document.getElementById("conteudo");
+
+if(secao === "sala"){
+conteudo.innerHTML = `
+<h2>Conferência da Sala</h2>
+<div id="formProd">
+<ul>
+    <li>
+        <label for="item1">Código da sala</label>
+        <input type="text" name="item1">
+        
+    </li>
+    <li>
+        <label for="item2">Código da máquina</label>
+        <input type="text" name="item2">
+        
+    </li>
+    <li>
+        <label for="item3">Temperatura e Umidade</label>
+        <p>Registre aqui uma foto do medidor de temperatura e umidade:</p>
+        <input type="file" name="imagem" accept="image/*" required>
+    </li>
+</ul>
+
+<button>Enviar formulário</button>
+</div>
+`;
+}
+
+if(secao === "balanca"){
+conteudo.innerHTML = `
+<h2>Conferência da Balança Contadora</h2>
+<p>Aqui você poderá adicionar checklist da balança.</p>
+`;
+}
+
+if(secao === "produto"){
+conteudo.innerHTML = `
+<h2>Conferência periódica do produto</h2>
+<lu>
+    <li>
+        <label for="etiq">Número da etiqueta</label>
+        <input type="text" name="etiq">
+    <li>
+        <input type="checkbox" name="c1">
+        <label for="c1">Aspecto do blister</label>
+    </li>
+    <li>
+        <input type="checkbox" name="c2">
+        <label for="c2">Aspecto da cartonagem</label>
+    </li>
+    <li>
+        <input type="checkbox" name="c3">
+        <label for="c3">Aspecto da caixa padrão</label>
+    </li>
+    <li>
+        <input type="checkbox" name="c4">
+        <label for="c4">Aspecto da codificação</label>
+    </li>
+    <li>
+        <input type="checkbox" name="c5">
+        <label for="c5">Quantidade de produto na embalagem</label>
+    </li>
+    <li>
+        <input type="checkbox" name="c6">
+        <label for="c6">Quantidade de bulas na embalagem</label>
+    </li>
+</lu>
+`;
+}
+
+if(secao === "amostragem"){
+conteudo.innerHTML = `
+<h2>Amostragem</h2>
+<p>Aqui você poderá registrar análises e resultados.</p>
+`;
+}
+
+}
+
+function finalizarLote(){
+alert("Lote finalizado com sucesso.");
+}
+
+</script>
+
+</body>
+</html>

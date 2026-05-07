@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abertura da Ordem de Produção</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:hsl(28, 78%, 75%);
+    color:#fff;
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo h1{
+    font-size:30px;
+}
+
+.logo p{
+    font-size:14px;
+    opacity:.9;
+}
+
+.info{
+    font-size:15px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.container h2{
+    color:#ff7a00;
+    margin-bottom:10px;
+    font-size:32px;
+}
+
+.container p{
+    color:#666;
+    margin-bottom:30px;
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input, select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus, select:focus{
+    border:1px solid #ff7a00;
+}
+
+/* BOTOES */
+
+.botoes{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:15px 24px;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#ff7a00;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#e76700;
+}
+
+.btn-secondary{
+    background:#ddd;
+}
+
+.btn-secondary:hover{
+    background:#c8c8c8;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:12px;
+    text-align:center;
+}
+
+.container h2{
+    font-size:26px;
+}
+
+
+
+}
+img {
+width: 200px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="">
+    </div>
+
+    <div class="info">
+        <span id="dataHora"></span>
+    </div>
+</header>
+
+<section class="container">
+
+    <h2>Abertura da Ordem de Produção</h2>
+    <p>Preencha os dados abaixo para iniciar o processo produtivo.</p>
+
+    <form id="formOP">
+
+        <div class="form-grid">
+
+            <div class="campo">
+                <label>Número da OP</label>
+                <input type="text" id="op" placeholder="Ex: 000123">
+            </div>
+
+            <div class="campo">
+                <label>Produto</label>
+                <select id="produto">
+                    <option value="">Selecione</option>
+                    <option>Refrigerante Laranja 2L</option>
+                    <option>Suco de Uva 1L</option>
+                    <option>Água Mineral 500ml</option>
+                    <option>Energético 269ml</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Código do Produto</label>
+                <input type="text" placeholder="Ex: PRD001">
+            </div>
+
+            <div class="campo">
+                <label>Lote</label>
+                <input type="text" id="lote" placeholder="Ex: LT25001">
+            </div>
+
+            <div class="campo">
+                <label>Quantidade Planejada</label>
+                <input type="number" id="qtd" placeholder="Ex: 1000">
+            </div>
+
+            <div class="campo">
+                <label>Linha de Produção</label>
+                <select>
+                    <option>Selecione</option>
+                    <option>Linha 01</option>
+                    <option>Linha 02</option>
+                    <option>Linha 03</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Turno</label>
+                <select>
+                    <option>Selecione</option>
+                    <option>Manhã</option>
+                    <option>Tarde</option>
+                    <option>Noite</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Operador Responsável</label>
+                <input type="text" id="operador" placeholder="Nome do operador">
+            </div>
+
+        </div>
+
+        <div class="botoes">
+            <button type="button" class="btn-primary" onclick="iniciarProducao()">Iniciar Produção</button>
+            <button type="reset" class="btn-secondary">Limpar Campos</button>
+        </div>
+
+    </form>
+
+</section>
+
+<footer>
+Versão 1.0 | Controle interno de produção
+</footer>
+
+<script>
+
+function atualizarRelogio(){
+    const agora = new Date();
+    document.getElementById("dataHora").innerHTML =
+    agora.toLocaleDateString('pt-BR') + " | " +
+    agora.toLocaleTimeString('pt-BR');
+}
+
+setInterval(atualizarRelogio,1000);
+atualizarRelogio();
+
+function iniciarProducao(){
+
+let produto = document.getElementById("produto").value;
+let lote = document.getElementById("lote").value;
+let qtd = document.getElementById("qtd").value;
+let operador = document.getElementById("operador").value;
+
+if(produto == "" || lote == "" || qtd == "" || operador == ""){
+    alert("Preencha os campos obrigatórios.");
+    return;
+}
+
+alert("Produção iniciada com sucesso!");
+window.location.href = "menu.html";
+
+}
+
+</script>
+
+</body>
+</html>
